@@ -239,6 +239,8 @@ table.bk td.me{font-weight:700;color:var(--brand-d);}
 .bkpick{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px;}
 .bkx{align-items:stretch;grid-template-columns:1.15fr 1fr;}.bkleft .shot{margin:0;}.bkleft figcaption{display:none;}.bknote{list-style:none;margin:14px 2px 0;padding:0;font-size:16px;line-height:1.6;color:var(--text-2,#555);word-break:keep-all;}.bknote li{position:relative;padding-left:14px;margin-bottom:6px;}.bknote li:before{content:'·';position:absolute;left:2px;font-weight:700;}.bknote b{color:var(--text,#222);}.bkcol{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:10px;}.bkcol .box{margin:0;padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;justify-content:center;}.bkcol h3{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;color:var(--brand);margin:0 0 9px;letter-spacing:-.02em;}.bkcol h3:before{content:'';flex:none;width:6px;height:22px;border-radius:3px;background:var(--brand);}.bkcol .box.hi h3{color:var(--brand-d);}.bkcol .box.hi h3:before{background:var(--brand-d);}
 .bkpick button{font-size:15.5px;padding:9px 16px;}
+h1.title .yr26{display:inline-block;vertical-align:middle;margin-left:12px;font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:800;color:#fff;background:var(--brand);border-radius:99px;padding:4px 14px;letter-spacing:0;box-shadow:0 6px 14px -8px rgba(184,64,79,.7);}
+h1.title .yrnote{display:inline-block;vertical-align:middle;margin-left:10px;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:#D32F2F;letter-spacing:0;}
 .classgrid.cg-sq{--ch:430px;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;}
 .classgrid.cg-sq > figure.shot.sq img{width:var(--ch);height:var(--ch);max-height:none;object-fit:cover;}
 .classgrid.cg-sq > figure.shot.tall img{height:var(--ch);width:auto;max-height:none;object-fit:contain;padding:0;background:transparent;}
@@ -1227,7 +1229,7 @@ function s_calc(){
   var st2 = '<div class="seg">' +
     seg("staff","1","관리사 1명","부담이 적어요") + seg("staff","2","관리사 2명","두 아기 동시 케어") + '</div>';
 
-  return head("이용요금", "산모님 경우로 바로 확인해 보세요") +
+  return head("이용요금", '산모님 경우로 바로 확인해 보세요 <span class="yr26">2026년형</span><span class="yrnote">※ 2027년형 반영 필요</span>') +
   '<div class="calc"><div>' +
     '<div class="box" style="margin-bottom:11px;padding:15px 18px;">' +
       '<div class="pickrow"><span class="pl2">태아</span>'+ft+'</div>' +
@@ -1519,7 +1521,7 @@ function s_close(){
 
 /* ══════════ 요금 체계 ══════════ */
 function s_feestruct(){
-  return head("요금안내", "요금은 이렇게 이루어져 있어요",
+  return head("요금안내", '요금은 이렇게 이루어져 있어요 <span class="yr26">2026년형</span><span class="yrnote">※ 2027년형 반영 필요</span>',
     "총 요금은 <b>정부 고시 가격</b> — 어디를 가셔도 똑같습니다.") +
   '<div class="procwide">' + photo("fee-structure.jpg","총 서비스 요금 = 정부 지원금 + 본인부담금","fill") + '</div>' +
   '<div class="cards c3" style="margin-top:14px;">' +
