@@ -239,6 +239,25 @@ table.bk td.me{font-weight:700;color:var(--brand-d);}
 .bkpick{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px;}
 .bkx{align-items:stretch;grid-template-columns:1.15fr 1fr;}.bkleft .shot{margin:0;}.bkleft figcaption{display:none;}.bknote{list-style:none;margin:14px 2px 0;padding:0;font-size:16px;line-height:1.6;color:var(--text-2,#555);word-break:keep-all;}.bknote li{position:relative;padding-left:14px;margin-bottom:6px;}.bknote li:before{content:'·';position:absolute;left:2px;font-weight:700;}.bknote b{color:var(--text,#222);}.bkcol{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:10px;}.bkcol .box{margin:0;padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;justify-content:center;}.bkcol h3{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;color:var(--brand);margin:0 0 9px;letter-spacing:-.02em;}.bkcol h3:before{content:'';flex:none;width:6px;height:22px;border-radius:3px;background:var(--brand);}.bkcol .box.hi h3{color:var(--brand-d);}.bkcol .box.hi h3:before{background:var(--brand-d);}
 .bkpick button{font-size:15.5px;padding:9px 16px;}
+.gal.g2.big.famg figure.shot img{max-height:452px;}
+.nbc{display:flex;align-items:stretch;gap:0;border-radius:22px;overflow:hidden;border:1.5px solid var(--brand-line);background:#fff;margin:0 0 12px;box-shadow:0 12px 26px -20px rgba(150,70,60,.5);}
+.nbc-l{flex:1;padding:12px 22px;background:linear-gradient(135deg,#FCEBE7,#FFF7F5);}
+.nbc-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--brand);border:1px solid var(--brand-line);background:#fff;border-radius:99px;padding:2px 11px;}
+.nbc-t{font-size:23px;font-weight:700;color:var(--ink);margin-top:6px;letter-spacing:-.02em;}.nbc-t b{color:var(--brand);}
+.nbc-s{font-size:15.5px;color:var(--text-2);margin-top:3px;}.nbc-s b{color:var(--ink);}
+.nbc-r{flex:0 0 auto;min-width:240px;background:linear-gradient(135deg,#D25E6E,#B8404F);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 24px;}
+.nbc-r span{font-size:14px;font-weight:600;opacity:.92;}.nbc-r strong{font-size:38px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.nbc-r strong small{font-size:18px;margin-left:2px;}.nbc-r em{font-style:normal;font-size:12.5px;opacity:.85;}
+@media (max-width:900px){.nbc{flex-direction:column;}}
+.procgrid{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;row-gap:0;align-items:center;margin:4px 0 12px;}
+.procgrid .pc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 10px 16px;text-align:center;box-shadow:0 10px 24px -18px rgba(150,70,60,.45);min-height:188px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
+.procgrid .pn{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--ground);}
+.procgrid .pc img{width:76px;height:66px;object-fit:contain;margin:2px 0 8px;}
+.procgrid .pc b{font-size:18.5px;color:var(--ink);line-height:1.25;word-break:keep-all;}
+.procgrid .pc small{display:block;margin-top:5px;font-size:14.5px;color:var(--text-2);line-height:1.35;word-break:keep-all;}
+.procgrid .pa{font-style:normal;text-align:center;color:#E9A3A3;font-size:34px;font-weight:700;line-height:1;}
+.procgrid .pa.down{grid-column:9;justify-self:center;font-size:34px;line-height:28px;height:28px;margin:4px 0 14px;}
+@media (max-width:900px){.procgrid{grid-template-columns:1fr 1fr;gap:16px;}.procgrid .pa{display:none;}}
 .split.gw{grid-template-columns:1fr 1.15fr;align-items:center;gap:22px;}
 .gw-card{padding:20px 24px 16px;}
 .gw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
@@ -1398,15 +1417,20 @@ function s_class(){
 /* ══════════ 18. 가족 산후관리사 ══════════ */
 function s_family(){
   return head("양성교육", "산모신생아 건강관리사 양성교육 — 가족도 가능합니다") +
-  '<div class="punch"><div class="lab">참사랑만의 차이</div>' +
-    '<div class="txt">교육 · 등록 · 바우처까지 <b class="hl">한 번에</b> · <b>출산 전에 미리</b></div></div>' +
-  '<div class="gal g2 big">' + photo("poster-family.jpg","딸과 며느리의 산후조리 — 2027년 창원 교육일정","tall") +
+  '<div class="nbc">' +
+    '<div class="nbc-l"><span class="nbc-tag">2027년 직업훈련기관 운영</span>' +
+      '<div class="nbc-t">국민내일배움카드로 <b>국비지원</b> 받아 수강하세요</div>' +
+      '<div class="nbc-s">교육 · 등록 · 바우처까지 <b>한 번에</b> · <b>출산 전에 미리</b> 준비하세요</div></div>' +
+    '<div class="nbc-r"><span>본인부담금</span><strong>174,420<small>원</small></strong><em>내일배움카드 과정 기준</em></div>' +
+  '</div>' +
+  '<div class="gal g2 big famg">' + photo("poster-family.jpg","딸과 며느리의 산후조리 — 2027년 창원 교육일정","tall") +
     photo("poster-extra.jpg","영유아 · 정리수납 · AI 실무 활용교육","tall") + '</div>' +
   script([
     "혹시 친정어머니나 시어머니가 집에 계시면서 도와주실 수 있는 상황이세요? 그러면 이 제도를 꼭 아셔야 해요.",
     "어머니가 교육을 받으시면, 국가 지원을 받으면서 우리 딸·우리 손주를 직접 돌봐주실 수 있거든요. 수당도 어머니께 나가고요.",
     "혹시 친정어머니나 시어머니께서 산후조리를 도와주실 계획 있으세요?",
     "어머니가 저희 소속 제공인력로 등록하시면 국가지원을 받으면서 근무하실 수 있어요.",
+    "그리고 2027년부터 저희가 직업훈련기관으로 운영돼서, 국민내일배움카드로 들으시면 국비지원을 받아 본인부담금 174,420원으로 수강하실 수 있어요.",
     "저희는 지정 교육기관이라 교육 접수부터 이수, 제공인력 등록, 바우처 신청까지 저희가 한 번에 다 도와드려요. 다른 데는 교육은 외부에 가시고 행정도 각자 하셔야 해요.",
     "산모·신생아 교육 들으시고 나서 영유아나 정리수납, AI 교육까지 이어서 들으실 수도 있고요.",
     "다만 교육 듣고 등록하는 데 시간이 걸려요. 그래서 출산 전에 미리 준비하셔야 해요."
@@ -1414,6 +1438,7 @@ function s_family(){
      "포스터의 <b>2027년 교육 일정</b>을 짚어주세요 — 창원은 매달 한 번(1~12기), 진해 출장교육은 4월·11월이에요. <b>&lsquo;교육부터 행정까지 한 번에&rsquo;</b>를 꼭 말씀하세요.") +
   checklist("family", [
     "국가지원 받으며 근무 가능",
+    "내일배움카드 국비지원 → 본인부담금 174,420원",
     "교육 → 제공인력 등록 → 바우처까지 한 번에",
     "영유아 · 정리수납 · AI 교육까지 이어짐",
     "출산 전에 미리 준비"
@@ -1464,9 +1489,22 @@ function s_why(){
 }
 
 /* ══════════ 20. 이용 절차 ══════════ */
+var PROC = [
+  ["서비스 예약 접수",""],["예약금 입금","총 요금의 10%"],["서비스일 결정","출산 후 확정"],["제공인력 배정","상담 내역 반영"],["잔액 입금","시작 평일 4일 전"],
+  ["파견 안내 전화","전날 오후 5~7시"],["계약서 서명","전날 카카오톡 링크"],["서비스 진행",""],["모니터링","당일 카카오톡 확인"],["환급 신청","종료 후 90일 이내 보건소"]];
+function procSteps(){
+  var card = function(i){ var p = PROC[i];
+    return '<div class="pc"><span class="pn">'+(i+1)+'</span><img src="images/proc/s'+(i+1)+'.png" alt="">' +
+      '<b>'+p[0]+'</b>'+(p[1]?'<small>'+p[1]+'</small>':'')+'</div>'; };
+  var h = '<div class="procgrid">';
+  for (var i=0;i<5;i++){ h += card(i); if (i<4) h += '<i class="pa">›</i>'; }
+  h += '<i class="pa down">⌄</i>';
+  for (var j=9;j>=5;j--){ h += card(j); if (j>5) h += '<i class="pa">‹</i>'; }
+  return h + '</div>';
+}
 function s_process(){
   return head("이용 절차", "예약하시면 이렇게 진행됩니다") +
-  '<div class="procwide">' + photo("process-wide.jpg","예약 접수부터 환급 신청까지 — 순서대로 진행됩니다","fill") + '</div>' +
+  procSteps() +
   '<div class="note g"><span class="ic">✓</span><span>제공인력은 오늘 말씀해 주신 내용을 반영해 배정해 드립니다. ' +
     '<b>예약금 입금은 담당자가 개별 안내</b> — 입금 확인 후 예약이 확정됩니다.</span></div>' +
   script([
