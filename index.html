@@ -239,6 +239,22 @@ table.bk td.me{font-weight:700;color:var(--brand-d);}
 .bkpick{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px;}
 .bkx{align-items:stretch;grid-template-columns:1.15fr 1fr;}.bkleft .shot{margin:0;}.bkleft figcaption{display:none;}.bknote{list-style:none;margin:14px 2px 0;padding:0;font-size:16px;line-height:1.6;color:var(--text-2,#555);word-break:keep-all;}.bknote li{position:relative;padding-left:14px;margin-bottom:6px;}.bknote li:before{content:'·';position:absolute;left:2px;font-weight:700;}.bknote b{color:var(--text,#222);}.bkcol{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:10px;}.bkcol .box{margin:0;padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;justify-content:center;}.bkcol h3{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;color:var(--brand);margin:0 0 9px;letter-spacing:-.02em;}.bkcol h3:before{content:'';flex:none;width:6px;height:22px;border-radius:3px;background:var(--brand);}.bkcol .box.hi h3{color:var(--brand-d);}.bkcol .box.hi h3:before{background:var(--brand-d);}
 .bkpick button{font-size:15.5px;padding:9px 16px;}
+.split.gw{grid-template-columns:1fr 1.15fr;align-items:center;gap:22px;}
+.gw-card{padding:20px 24px 16px;}
+.gw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.gw-top h3{margin:0;font-size:20px;}
+.gw-pill{background:var(--brand);color:#fff;font-weight:800;font-size:16px;border-radius:99px;padding:5px 14px;white-space:nowrap;}
+.gw-plot{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end;height:300px;margin:18px 6px 6px;border-bottom:1.5px solid var(--line-2);}
+.gw-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;cursor:default;}
+.gw-bar{width:70%;max-width:96px;background:#EDB3B8;border-radius:10px 10px 0 0;transition:filter .15s;}
+.gw-col.last .gw-bar{background:var(--brand);}
+.gw-col:hover .gw-bar{filter:brightness(.93);}
+.gw-val{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums;}
+.gw-val small{font-size:14px;font-weight:600;margin-left:1px;}
+.gw-col.last .gw-val{color:var(--brand-d);font-size:26px;}
+.gw-lab{position:absolute;bottom:-28px;font-size:14.5px;color:var(--text-2);white-space:nowrap;}
+.gw-note{margin:38px 0 0 !important;font-size:15.5px !important;color:var(--text-2);}
+@media (max-width:900px){.split.gw{grid-template-columns:1fr;}}
 h1.title .yr26{display:inline-block;vertical-align:middle;margin-left:12px;font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:800;color:#fff;background:var(--brand);border-radius:99px;padding:4px 14px;letter-spacing:0;box-shadow:0 6px 14px -8px rgba(184,64,79,.7);}
 h1.title .yrnote{display:inline-block;vertical-align:middle;margin-left:10px;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:#D32F2F;letter-spacing:0;}
 .classgrid.cg-sq{--ch:430px;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;}
@@ -1404,6 +1420,36 @@ function s_family(){
   ]);
 }
 
+
+/* ══════════ 이용자 꾸준히 증가 (전자바우처 사업실적, 지급전표 기준) ══════════ */
+var GROWTH = [["2025 상반기",681],["2025 하반기",744],["2026 상반기",902]];
+function s_growth(){
+  var max = 1000, bars = "";
+  GROWTH.forEach(function(g, i){
+    var last = i === GROWTH.length - 1;
+    bars += '<div class="gw-col'+(last?' last':'')+'" title="'+g[0]+' 이용자 '+g[1]+'명">' +
+      '<div class="gw-val">'+g[1].toLocaleString()+'<small>명</small></div>' +
+      '<div class="gw-bar" style="height:'+(g[1]/max*100)+'%"></div>' +
+      '<div class="gw-lab">'+g[0]+'</div></div>';
+  });
+  var pct = Math.round((GROWTH[2][1]/GROWTH[0][1]-1)*100);
+  return head("업체소개", "해마다 더 많은 산모님이 찾아주세요",
+    "정부 전자바우처 공식 사업실적 — <b>1년 사이 이용자 "+pct+"% 증가</b>") +
+  '<div class="split gw">' +
+    '<div class="box gw-card"><div class="gw-top"><h3>반기별 이용자 수</h3>' +
+      '<span class="gw-pill">▲ '+pct+'% · +'+(GROWTH[2][1]-GROWTH[0][1])+'명</span></div>' +
+      '<div class="gw-plot">'+bars+'</div>' +
+      '<p class="gw-note">제공인력도 <b>158명 → 232명</b>으로 함께 늘었어요</p></div>' +
+    photo("voucher-growth.jpg","정부 사회서비스 전자바우처 — 사업실적(최근 3반기)") +
+  '</div>' +
+  script([
+    "그리고 저희를 찾아주시는 산모님이 해마다 꾸준히 늘고 있어요.",
+    "정부 전자바우처 공식 실적인데요, 작년 상반기 681명에서 하반기 744명, 올해 상반기 902명이에요.",
+    "1년 사이에 "+pct+"% 늘었어요. 그만큼 이용해 보신 분들이 다시 추천해 주신다는 뜻이에요."
+  ], "오른쪽 캡처의 <b>빨간 박스(이용자 수)</b>를 짚으면서 왼쪽 막대로 &lsquo;계속 늘고 있다&rsquo;를 보여주세요.") +
+  checklist("growth", ["681 → 744 → 902명, 꾸준히 증가","1년 사이 "+pct+"% 증가","정부 공식 실적이라는 점"]);
+}
+
 /* ══════════ 19. 왜 참사랑인가 ══════════ */
 function s_why(){
   return head("마무리", "왜 참사랑인가") +
@@ -1707,6 +1753,7 @@ var STEPS = [
 { group:"서비스안내", nav:"제공인력이 하는 일", render:s_service },
 { group:"서비스안내", nav:"표준일정표", render:s_day },
 { group:"회사소개", nav:"참사랑어머니회", render:s_company },
+{ group:"회사소개", nav:"이용자 꾸준히 증가", render:s_growth },
 { group:"회사소개", nav:"품질평가 A등급이란", render:s_grade },
 { group:"회사소개", nav:"정기 교육 · 간담회", render:s_edu },
 { group:"회사소개", nav:"왜 참사랑인가", render:s_why },
