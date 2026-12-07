@@ -239,6 +239,39 @@ table.bk td.me{font-weight:700;color:var(--brand-d);}
 .bkpick{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px;}
 .bkx{align-items:stretch;grid-template-columns:1.15fr 1fr;}.bkleft .shot{margin:0;}.bkleft figcaption{display:none;}.bknote{list-style:none;margin:14px 2px 0;padding:0;font-size:16px;line-height:1.6;color:var(--text-2,#555);word-break:keep-all;}.bknote li{position:relative;padding-left:14px;margin-bottom:6px;}.bknote li:before{content:'·';position:absolute;left:2px;font-weight:700;}.bknote b{color:var(--text,#222);}.bkcol{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:10px;}.bkcol .box{margin:0;padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;justify-content:center;}.bkcol h3{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;color:var(--brand);margin:0 0 9px;letter-spacing:-.02em;}.bkcol h3:before{content:'';flex:none;width:6px;height:22px;border-radius:3px;background:var(--brand);}.bkcol .box.hi h3{color:var(--brand-d);}.bkcol .box.hi h3:before{background:var(--brand-d);}
 .bkpick button{font-size:15.5px;padding:9px 16px;}
+.rflow{display:flex;align-items:stretch;gap:10px;margin:4px 0 6px;}
+.rf-card{flex:1;background:#fff;border:1px solid var(--line);border-radius:22px;padding:12px 12px 14px;text-align:center;box-shadow:0 10px 24px -18px rgba(150,70,60,.45);display:flex;flex-direction:column;align-items:center;}
+.rf-card img{width:100%;aspect-ratio:1/1;max-height:250px;object-fit:cover;border-radius:16px;}
+.rf-card b{margin-top:10px;font-size:21px;color:var(--brand-d);letter-spacing:-.02em;word-break:keep-all;}
+.rf-card small{margin-top:3px;font-size:15px;color:var(--text-2);}
+.rf-ar{align-self:center;font-style:normal;font-size:40px;font-weight:800;color:#E9A3A3;}
+.feeeq{border:1.5px solid var(--brand-line);border-radius:24px;padding:0 14px 12px;background:#FFF8F6;}
+.fe-total{margin:0 -14px 12px;padding:10px;background:linear-gradient(135deg,#D25E6E,#B8404F);color:#fff;border-radius:22px 22px 0 0;text-align:center;font-size:22px;font-weight:800;}
+.fe-total small{font-size:14px;font-weight:600;opacity:.9;margin-left:6px;}
+.feeeq .rf-card img{max-height:220px;object-fit:contain;background:#fff;}.feeeq .rf-ar{font-size:44px;color:var(--brand);}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 12px;margin:6px 0 10px;}
+.dg{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 8px 10px;text-align:center;box-shadow:0 10px 22px -18px rgba(150,70,60,.45);}
+.dg .dt{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:3px 14px;font-variant-numeric:tabular-nums;}
+.dg img{width:100%;aspect-ratio:1/1;max-height:150px;object-fit:cover;border-radius:12px;}
+.dg b{display:block;margin-top:6px;font-size:15.5px;color:var(--ink);word-break:keep-all;}
+.ricons{display:grid;gap:12px;}
+.ricons.why5{grid-template-columns:repeat(5,1fr);margin:16px 0 8px;}
+.ri{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 10px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 24px -18px rgba(150,70,60,.45);}
+.ri img{width:96px;height:96px;object-fit:contain;margin-bottom:8px;}
+.ri b{font-size:20px;color:var(--ink);letter-spacing:-.02em;word-break:keep-all;}
+.ri small{margin-top:4px;font-size:14.5px;color:var(--text-2);line-height:1.4;word-break:keep-all;}
+.ri.hot{background:linear-gradient(160deg,#D25E6E,#B8404F);border-color:transparent;}.ri.hot b,.ri.hot small{color:#fff;}
+.ri.hot img{background:#fff;border-radius:50%;padding:10px;width:96px;height:96px;box-sizing:border-box;}
+.why5 .ri{min-height:340px;justify-content:center;}.why5 .ri img{width:120px;height:120px;}.why5 .ri.hot img{width:120px;height:120px;padding:14px;}
+.why5 .ri b{font-size:23px;margin-top:4px;}.why5 .ri small{font-size:15.5px;}
+.whyfam{display:block;margin:6px auto 0;max-width:520px;width:60%;mix-blend-mode:multiply;opacity:.95;}
+.gareas{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;}
+.ga-h{text-align:center;margin-bottom:10px;}.ga-h b{display:block;font-size:21px;color:var(--brand-d);}.ga-h small{font-size:13.5px;color:var(--text-2);}
+.ricons.g6{grid-template-columns:repeat(3,1fr);gap:8px;flex:1;}
+.g6 .ri{padding:8px 6px;box-shadow:none;background:#FFF8F6;border-radius:16px;justify-content:center;}
+.g6 .ri img{width:64px;height:64px;margin-bottom:6px;object-fit:contain;}.g6 .ri img[src*="ic-stars"]{width:110px;}.g6 .ri b{font-size:18px;}.g6 .ri small{font-size:13.5px;}
+@media (max-width:900px){.rflow{flex-direction:column;}.rf-ar{transform:rotate(90deg);}.dgrid{grid-template-columns:repeat(2,1fr);}.ricons.why5{grid-template-columns:repeat(2,1fr);}}
+
 .gal.g2.big.famg figure.shot img{max-height:452px;}
 .nbc{display:flex;align-items:stretch;gap:0;border-radius:22px;overflow:hidden;border:1.5px solid var(--brand-line);background:#fff;margin:0 0 12px;box-shadow:0 12px 26px -20px rgba(150,70,60,.5);}
 .nbc-l{flex:1;padding:12px 22px;background:linear-gradient(135deg,#FCEBE7,#FFF7F5);}
@@ -1122,7 +1155,9 @@ function s_grade(){
   return head("업체강점 ①", "정부 품질평가, 처음부터 지금까지 계속 A등급",
     "<b>보건복지부</b>가 3년마다 직접 점검합니다. 참사랑은 <b>한 번도 A등급을 놓친 적이 없습니다.</b>") +
   '<div class="split gradesplit">' + photo("grade.jpg","보건복지부 사회서비스 품질평가 A등급","fill") +
-    photo("grade-areas.jpg","정부가 이런 것들을 봅니다","fill") + '</div>' +
+    '<div class="gareas"><div class="ga-h"><b>정부가 이런 것들을 봅니다</b><small>서비스만이 아니라 사람을 어떻게 뽑고 교육하고 관리하는지까지</small></div>' +
+      ricons([["clip","서비스품질","서비스가 제대로 제공되는가"],["people","인력관리","어떤 분을 뽑고 어떻게 관리하는가"],["book","교육훈련","얼마나 자주, 무엇을 교육하는가"],
+              ["cross","안전관리","사고 예방과 대응 체계가 있는가"],["stars","고객만족도","실제 이용한 분들의 평가"],["hands","전문성·대응성·윤리성","문제가 생겼을 때 어떻게 하는가"]], "g6") + '</div>' + '</div>' +
   script([
     "정부 품질평가는 보건복지부가 3년마다 직접 나와서 점검하는 평가예요.",
     "서비스만 보는 게 아니에요. 제공인력을 어떻게 뽑는지, 교육은 얼마나 하는지, 안전 관리는 어떻게 하는지까지 다 봐요.",
@@ -1206,7 +1241,10 @@ function s_service(){
 /* ══════════ 9. 제공인력의 하루 ══════════ */
 function s_day(){
   return head("표준 일정", "제공인력의 하루 — 실제 표준일정표") +
-  photo("day-schedule.jpg","시간대별 하루 일과 (이용자 상황에 따라 탄력 조정)","fill") +
+  (function(){ var T=[["09:00","앞치마 · 손 씻기"],["09:10","아침 준비 · 체온 체크"],["11:00","점심 준비 · 아기 살피기"],["12:00","점심 식사 · 휴게"],["13:00","식사 지원 · 정리"],
+      ["13:30","환기 · 간단 청소"],["14:00","아기 돌보기 · 산모 휴식"],["15:00","아기 목욕 · 배꼽소독"],["16:00","산모 좌욕 지원"],["17:00","저녁 준비 · 기록지 작성"]];
+    var h='<div class="dgrid">'; T.forEach(function(t,i){ h+='<div class="dg"><span class="dt">'+t[0]+'</span><img src="images/r2/day'+(i+1)+'.jpg" alt=""><b>'+t[1]+'</b></div>'; });
+    return h+'</div>'; })() +
   '<div class="note g"><span class="ic">✓</span><span>이용자의 요구나 우선순위에 따라 <b>탄력적으로 조정</b>될 수 있습니다. ' +
   '첫날에는 신분확인증 제시와 계약서 서명이 함께 진행돼요.</span></div>' +
   script([
@@ -1482,7 +1520,9 @@ function s_growth(){
 /* ══════════ 19. 왜 참사랑인가 ══════════ */
 function s_why(){
   return head("마무리", "왜 참사랑인가") +
-  '<div class="whyimg">' + photo("why-chamsarang.jpg","왜 참사랑인가 — 다섯 가지","fill") + '</div>' +
+  ricons([["ribbon","이용자 수 1위","가장 많이 선택받은 곳",1],["house","국내 최초 1998","산후관리 회사를 처음 시작한 곳",1],
+          ["shield","운영 내내 A등급","정부 품질평가"],["cap","체계적 교육","교육원 직접 운영"],["headset","밀착 상담관리","이용자마다 전담 담당자"]], "why5") +
+  '<div class="punch" style="margin-top:14px;"><div class="lab">한 줄로 말하면</div><div class="txt">가장 먼저 시작해서, 가장 많이 선택받고, <b class="hl">지금도 A등급</b>인 곳 — 참사랑어머니회</div></div>' +
   script([
     "저희가 왜 다른지 한 번에 말씀드릴게요.",
     "이용자 수 1위, 가장 많이 선택받았고요. 1998년 국내에서 처음으로 산후관리를 시작한 회사예요.",
@@ -1611,7 +1651,8 @@ function s_close(){
 function s_feestruct(){
   return head("요금안내", '요금은 이렇게 이루어져 있어요 <span class="yr26">2026년형</span><span class="yrnote">※ 2027년형 반영 필요</span>',
     "총 요금은 <b>정부 고시 가격</b> — 어디를 가셔도 똑같습니다.") +
-  '<div class="procwide">' + photo("fee-structure.jpg","총 서비스 요금 = 정부 지원금 + 본인부담금","fill") + '</div>' +
+  '<div class="feeeq"><div class="fe-total">총 서비스 요금 <small>정부 고시</small></div>' +
+    rflow([["images/r2/fee1.jpg","정부 지원금","대부분을 정부가 부담"],["images/r2/fee2.jpg","본인부담금","산모님이 내시는 부분"]], "+") + '</div>' +
   '<div class="cards c3" style="margin-top:14px;">' +
     '<div class="box soft"><h3>① 총 요금은 정해져 있어요</h3><p>정부가 고시한 가격이라 <b>어느 업체든 동일</b>합니다.</p></div>' +
     '<div class="box soft"><h3>② 대부분 정부가 지원해요</h3><p>유형(태아 수 · 출산 순위 · 소득 구간)에 따라 <b>지원 비율이 달라집니다.</b></p></div>' +
@@ -1628,10 +1669,27 @@ function s_feestruct(){
 }
 
 /* ══════════ 0. 제도 소개 ══════════ */
+function rflow(items, arrows){
+  var h='<div class="rflow">';
+  items.forEach(function(it,i){
+    h+='<div class="rf-card"><img src="'+it[0]+'" alt=""><b>'+it[1]+'</b>'+(it[2]?'<small>'+it[2]+'</small>':'')+'</div>';
+    if (arrows && i<items.length-1) h+='<i class="rf-ar">'+(arrows===true?'›':arrows)+'</i>';
+  });
+  return h+'</div>';
+}
+function ricons(items, cls){
+  var h='<div class="ricons '+(cls||'')+'">';
+  items.forEach(function(it){
+    h+='<div class="ri'+(it[3]?' hot':'')+'"><img src="images/r2/ic-'+it[0]+'.png" alt=""><b>'+it[1]+'</b><small>'+it[2]+'</small></div>';
+  });
+  return h+'</div>';
+}
 function s_intro(){
   return head("이게 뭐예요?", "정부지원 산후도우미, 처음이셔도 괜찮아요",
     "<b>보건복지부</b>가 하는 산모·신생아 건강관리 지원사업 — 오늘 쉽게 풀어드릴게요.") +
-  '<div class="procwide">' + photo("intro-program.jpg","정부 지원 → 우리 집 방문 → 산모·신생아 케어","fill") + '</div>' +
+  rflow([["images/r2/intro1.jpg","보건복지부 국가 지원 사업","비용 대부분을 정부가 지원"],
+         ["images/r2/intro2.jpg","조리원 퇴실 후, 우리 집으로","제공인력이 집으로 방문"],
+         ["images/r2/intro3.jpg","산모와 신생아를 함께 케어","회복과 돌봄을 한 번에"]], true) +
   '<div class="cards c3" style="margin-top:12px;">' +
     '<div class="box soft"><h3>누가 받나요</h3><p><b>산모와 신생아</b>가 대상 — 소득 기준이 있지만 대부분 해당됩니다.</p></div>' +
     '<div class="box soft"><h3>언제 신청하나요</h3><p>출산예정일 <b>40일 전</b>부터 출산 후 <b>60일</b>까지 — 보건소·복지로에서.</p></div>' +
