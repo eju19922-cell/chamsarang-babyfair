@@ -337,7 +337,10 @@ h1.title .ttl-note{font-size:22px;font-weight:inherit;font-family:inherit;color:
 .pk.regionpk .tl2{font-size:17px;}
 .capgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
 .blesspage{min-height:calc(100vh - 170px);display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;gap:0;background:url("images/bless-bg.jpg") center/cover no-repeat;border-radius:24px;}
+  text-align:center;gap:0;position:relative;isolation:isolate;}
+.blesspage::before{content:"";position:absolute;inset:0;z-index:-1;background:url("images/bless-bg.jpg") center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%);mask-composite:intersect;}
 .bpsmall{font-size:19px;color:var(--text-3);letter-spacing:.14em;margin-bottom:26px;}
 .bp1{font-family:"Gowun Batang",serif;font-size:76px;font-weight:700;color:var(--brand-d);line-height:1.28;letter-spacing:-.02em;}
 .bp2{font-size:30px;color:var(--navy-d);line-height:1.7;margin-top:26px;}
