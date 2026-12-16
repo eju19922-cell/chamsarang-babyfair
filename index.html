@@ -282,7 +282,7 @@ table.bk td.me{font-weight:700;color:var(--brand-d);}
 .nbc-r span{font-size:14px;font-weight:600;opacity:.92;}.nbc-r strong{font-size:38px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 .nbc-r strong small{font-size:18px;margin-left:2px;}.nbc-r em{font-style:normal;font-size:12.5px;opacity:.85;}
 @media (max-width:900px){.nbc{flex-direction:column;}}
-.procgrid{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;row-gap:0;align-items:center;margin:16px 0 12px;}
+.procgrid{display:grid;grid-template-columns:30px 1fr 30px 1fr 30px 1fr 30px 1fr;row-gap:34px;align-items:center;margin:16px 0 12px;}
 .procgrid .pc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 10px 16px;text-align:center;box-shadow:0 10px 24px -18px rgba(150,70,60,.45);min-height:188px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
 .procgrid .pn{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--ground);}
 .procgrid .pc img{width:76px;height:66px;object-fit:contain;margin:2px 0 8px;}
@@ -290,8 +290,7 @@ table.bk td.me{font-weight:700;color:var(--brand-d);}
 .procgrid .pc small{display:block;margin-top:5px;font-size:14.5px;color:var(--text-2);line-height:1.35;word-break:keep-all;}
 .procgrid .pa{font-style:normal;text-align:center;color:#E9A3A3;font-size:34px;font-weight:700;line-height:1;}
 .procgrid .psp{display:block;}@media (max-width:900px){.procgrid .psp{display:none;}}
-.procgrid .pa.down{grid-column:9;justify-self:center;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:8px 0 26px;font-size:34px;line-height:1;}
-.procgrid .pa.down span{display:block;transform:rotate(90deg);}
+.procgrid .pa.lead{color:var(--brand);font-size:38px;}
 @media (max-width:900px){.procgrid{grid-template-columns:1fr 1fr;gap:16px;}.procgrid .pa{display:none;}}
 .split.gw{grid-template-columns:1fr 1.15fr;align-items:stretch;gap:22px;}
 .split.gw > figure.shot{display:flex;flex-direction:column;margin:0;}
@@ -1482,16 +1481,16 @@ function s_why(){
 /* ══════════ 20. 이용 절차 ══════════ */
 var PROC = [
   ["서비스 예약 접수",""],["예약금 입금","총 요금의 10%"],["서비스일 결정","출산 후 확정"],["제공인력 배정","상담 내역 반영"],["잔액 입금","서비스 시작 4일 전까지<br>(평일 기준)"],
-  ["파견 안내 전화","전날 오후 5~7시"],["계약서 서명","전날 카카오톡 링크"],["서비스 진행",""],["모니터링","당일 카카오톡 확인"]];
+  ["전날 안내 · 계약서 서명","오후 5~7시 전화<br>카카오톡 링크로 서명",6],["서비스 진행","",8],["모니터링","당일 카카오톡 확인",9]];
 function procSteps(){
   var card = function(i){ var p = PROC[i];
-    return '<div class="pc"><span class="pn">'+(i+1)+'</span><img src="images/proc/s'+(i+1)+'.png" alt="">' +
+    return '<div class="pc"><span class="pn">'+(i+1)+'</span><img src="images/proc/s'+(p[2]||i+1)+'.png" alt="">' +
       '<b>'+p[0]+'</b>'+(p[1]?'<small>'+p[1]+'</small>':'')+'</div>'; };
   var h = '<div class="procgrid">';
-  for (var i=0;i<5;i++){ h += card(i); if (i<4) h += '<i class="pa">›</i>'; }
-  h += '<i class="pa down"><span>›</span></i>';
-  for (var e=PROC.length;e<10;e++) h += '<i class="psp"></i><i class="psp"></i>';
-  for (var j=PROC.length-1;j>=5;j--){ h += card(j); if (j>5) h += '<i class="pa">‹</i>'; }
+  for (var i=0;i<PROC.length;i++){
+    if (i % 4 === 0) h += (i === 0 ? '<i class="psp"></i>' : '<i class="pa lead">›</i>');
+    h += card(i); if (i % 4 !== 3) h += '<i class="pa">›</i>';
+  }
   return h + '</div>';
 }
 function s_process(){
@@ -1503,7 +1502,7 @@ function s_process(){
     "예약하시면 이렇게 순서대로 진행돼요. 그림 따라 한 번만 같이 볼게요.",
     "예약 접수하시고, 총 요금의 10%만 예약금으로 넣어주시면 예약 확정이에요.",
     "출산하시면 서비스 날짜를 정하고, 오늘 말씀해 주신 내용으로 제공인력을 배정해 드려요. 잔액은 서비스 시작하기 4일 전까지, 주말 빼고 평일 기준으로 넣어주시면 돼요.",
-    "시작 전날 오후 5시에서 7시 사이에 파견 안내 전화를 드리고, 계약서는 카카오톡 링크로 간편하게 서명하세요.",
+    "시작 전날 오후 5시에서 7시 사이에 파견 안내 전화를 드리고, 같은 날 계약서도 카카오톡 링크로 간편하게 서명하시면 돼요.",
     "서비스 중에는 카카오톡으로 모니터링해 드려요."
   ], "그림의 <b>순서를 손으로 짚어가며</b> 안내하세요. 재촉하지 말고 &lsquo;결정하시면 이렇게 진행됩니다&rsquo;로 담담하게.") +
   checklist("process", ["그림 순서대로 짚어주기","예약금 10% · 잔액 시작 4일 전(평일 기준)","계약서는 카카오톡 링크"]);
